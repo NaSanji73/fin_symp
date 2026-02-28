@@ -42,6 +42,9 @@ const PillNav = ({
 
   const isScrollLink = (href) => href?.startsWith("#");
 
+  const isRouteLink = (href) =>
+    href?.startsWith("/") && !href?.startsWith("/#");
+
   /* ================================
      SCROLL FUNCTION
   ================================= */
@@ -240,42 +243,64 @@ const PillNav = ({
           <img src={logo} alt={logoAlt} ref={logoImgRef} />
         </a>
 
-        {/* DESKTOP NAV */}
-        <div className="pill-nav-items desktop-only" ref={navItemsRef}>
-          <ul className="pill-list">
-            {items.map((item, i) => (
-              <li key={i}>
-                {isScrollLink(item.href) ? (
-                  <a
-                    href={item.href}
-                    className="pill"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleScrollTo(item.href);
-                    }}
-                    onMouseEnter={() => handleEnter(i)}
-                    onMouseLeave={() => handleLeave(i)}
-                  >
-                    <span
-                      className="hover-circle"
-                      ref={(el) => (circleRefs.current[i] = el)}
-                    />
-                    <span className="label-stack">
-                      <span className="pill-label">{item.label}</span>
-                      <span className="pill-label-hover">
-                        {item.label}
-                      </span>
-                    </span>
-                  </a>
-                ) : (
-                  <a href={item.href} className="pill">
-                    {item.label}
-                  </a>
-                )}
-              </li>
-            ))}
-          </ul>
-        </div>
+{/* DESKTOP NAV */}
+<div className="pill-nav-items desktop-only" ref={navItemsRef}>
+  <ul className="pill-list">
+    {items.map((item, i) => (
+      <li key={i}>
+        {isScrollLink(item.href) ? (
+          <a
+            href={item.href}
+            className="pill"
+            onClick={(e) => {
+              e.preventDefault();
+              handleScrollTo(item.href);
+            }}
+            onMouseEnter={() => handleEnter(i)}
+            onMouseLeave={() => handleLeave(i)}
+          >
+            <span
+              className="hover-circle"
+              ref={(el) => (circleRefs.current[i] = el)}
+            />
+            <span className="label-stack">
+              <span className="pill-label">{item.label}</span>
+              <span className="pill-label-hover">
+                {item.label}
+              </span>
+            </span>
+          </a>
+        ) : isRouteLink(item.href) ? (
+          <a
+            href={item.href}
+            className="pill"
+            onClick={(e) => {
+              e.preventDefault();
+              navigate(item.href);
+            }}
+            onMouseEnter={() => handleEnter(i)}
+            onMouseLeave={() => handleLeave(i)}
+          >
+            <span
+              className="hover-circle"
+              ref={(el) => (circleRefs.current[i] = el)}
+            />
+            <span className="label-stack">
+              <span className="pill-label">{item.label}</span>
+              <span className="pill-label-hover">
+                {item.label}
+              </span>
+            </span>
+          </a>
+        ) : (
+          <a href={item.href} className="pill">
+            {item.label}
+          </a>
+        )}
+      </li>
+    ))}
+  </ul>
+</div>
 
         {/* MOBILE BUTTON */}
         <button
@@ -298,20 +323,38 @@ const PillNav = ({
         style={cssVars}
       >
         <ul className="mobile-menu-list">
-          {items.map((item, i) => (
-            <li key={i}>
-              <a
-                href={item.href}
-                className="mobile-menu-link"
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleScrollTo(item.href);
-                }}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))}
+        {items.map((item, i) => (
+  <li key={i}>
+    {isScrollLink(item.href) ? (
+      <a
+        href={item.href}
+        className="mobile-menu-link"
+        onClick={(e) => {
+          e.preventDefault();
+          handleScrollTo(item.href);
+        }}
+      >
+        {item.label}
+      </a>
+    ) : isRouteLink(item.href) ? (
+      <a
+        href={item.href}
+        className="mobile-menu-link"
+        onClick={(e) => {
+          e.preventDefault();
+          setIsMobileMenuOpen(false);
+          navigate(item.href);
+        }}
+      >
+        {item.label}
+      </a>
+    ) : (
+      <a href={item.href} className="mobile-menu-link">
+        {item.label}
+      </a>
+    )}
+  </li>
+))}
         </ul>
       </div>
     </div>

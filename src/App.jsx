@@ -13,6 +13,10 @@ import Footer from "./pages/Footer";
 import Location from "./pages/Location";
 import Particles from "./components/Particles";
 import ChatBot from "./components/Chatbot/Chatbot";
+import Sponsors from "./components/Sponsors";
+import Credits from "./components/Credits";
+import Timeline from "./components/Timeline";
+
 function App() {
 
   const [scrollY, setScrollY] = useState(0);
@@ -47,14 +51,51 @@ function App() {
                 <Hero />
                 <CountdownTimer docked={dockTimer} />
                 <About />
+                <Timeline />
                 <EventModeSelection />
                 <Location />
+                <Sponsors />
+                {/* PEOPLE BEHIND SECTION */}
+                <section className="relative py-24 text-white text-center overflow-hidden">
+
+                <div className="max-w-4xl mx-auto px-6">
+
+                  <h2 className="text-3xl md:text-4xl font-semibold tracking-wide mb-4">
+                    The People Behind <span className="text-red-600">CELISTA 2K26</span>
+                  </h2>
+
+                  <p className="text-gray-400 text-lg mb-10">
+                    Meet the team powering the symposium.
+                  </p>
+
+                  <button
+                    onClick={() => window.location.href = "/credits"}
+                    className="
+                      px-8 py-3
+                      border border-red-600
+                      text-red-600
+                      tracking-widest
+                      uppercase
+                      transition-all
+                      duration-300
+                      hover:bg-red-600
+                      hover:text-black
+                    "
+                  >
+                    View Credits →
+                  </button>
+
+                </div>
+
+                </section>
                 <Footer />
               </>
             }
           />
           <Route path="/events/:category" element={<EventsList />} />
           <Route path="/events/:category/:eventId" element={<EventDetail />} />
+          {/* NEW CREDITS PAGE */}
+          <Route path="/credits" element={<Credits />} />
         </Routes>
       </div>
     </>

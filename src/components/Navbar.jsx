@@ -13,6 +13,8 @@ const Navbar = () => {
   { label: "About", href: "#about" },
   { label: "Events", href: "#events" },
   { label: "Location", href: "#location" },
+  { label: "Sponsors", href: "/#sponsors" }, 
+  { label: "Credits", href: "/credits" }, 
 ]}
       baseColor="#000000"
       pillColor="#ffffff"

@@ -4,7 +4,7 @@ function Location() {
   return (
     <section
       id="location"
-      className="location-section min-h-screen bg-black py-20 px-4"
+      className="location-section bg-black py-16 px-4"
     >
       <div className="max-w-6xl mx-auto">
 
